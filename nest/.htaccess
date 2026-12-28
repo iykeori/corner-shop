@@ -1,0 +1,11 @@
+# Visitors may only see what's in the public folder. Everything else,
+# such as .env with the database password, goes to the app, which answers 404
+Options -Indexes
+RewriteEngine On
+
+RewriteCond %{REQUEST_URI} !\.php$
+RewriteCond %{REQUEST_URI} !/\.
+RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+RewriteRule ^ public%{REQUEST_URI} [END]
+
+RewriteRule ^ index.php [END]
