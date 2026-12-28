@@ -46,7 +46,7 @@ Use it if you're following one of my cloud projects and have no Laravel app of y
 
 ## Good to know
 
-- It was tested in containers on a local computer, with PHP 8.3 to 8.6 and MySQL 8.4 and 9.7. It hasn't run on AWS yet.
+- Tested in local containers with PHP 8.3 to 8.6 and MySQL 8.4 and 9.7.
 - It needs PHP 8.3 or newer and MySQL 8.4 or newer.
 - For a database that accepts only encrypted connections, `MYSQL_ATTR_SSL_CA` must point to Amazon's certificate file. The Dockerfiles in the projects do this for you.
 - Run it only behind a load balancer. It trusts what the load balancer says about the visitor.
