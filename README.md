@@ -16,7 +16,7 @@ Use it if you're following one of my cloud projects and have no Laravel app of y
 
 ## Use it
 
-1. Download it and pack it. This makes `corner-shop.zip` with a new secret key inside:
+1. Download it and pack it. `corner-shop.zip` isn't in this repo, because every copy needs its own secret key. `pack.sh` makes the zip for you, with a new key inside:
 
    ```bash
    git clone https://github.com/iykeori/corner-shop.git
