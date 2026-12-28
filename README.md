@@ -10,15 +10,13 @@ Use it if you're following one of my cloud projects and have no Laravel app of y
 
 | Name | What it is |
 |---|---|
-| `nest/` | The app, with everything it needs. You don't have to install PHP |
-| `V1__nest.sql` | The tables and the 12 products. Flyway loads it once |
-| `pack.sh` | Makes `nest.zip`, the file your deployment downloads |
-
-The names say "nest" because that's what the projects look for.
+| `shop/` | The app, with everything it needs. You don't have to install PHP |
+| `V1__corner-shop.sql` | The tables and the 12 products. Flyway loads it once |
+| `pack.sh` | Makes `corner-shop.zip`, the file your deployment downloads |
 
 ## Use it
 
-1. Download it and pack it. This makes `nest.zip` with a new secret key inside:
+1. Download it and pack it. This makes `corner-shop.zip` with a new secret key inside:
 
    ```bash
    git clone https://github.com/iykeori/corner-shop.git
@@ -26,10 +24,18 @@ The names say "nest" because that's what the projects look for.
    ./pack.sh
    ```
 
-2. Put `nest.zip` where your project expects it: in a private GitHub repo with Git LFS (Kubernetes, ECS, CI/CD), or in the S3 bucket (EC2).
-3. Upload `V1__nest.sql` to the S3 bucket.
+2. Put `corner-shop.zip` where your project expects it: in a private GitHub repo with Git LFS (Kubernetes, ECS, CI/CD), or in the S3 bucket (EC2).
+3. Upload `V1__corner-shop.sql` to the S3 bucket.
+4. Tell the project the new names. My projects look for `nest.zip` and `V1__nest.sql` until you do:
 
-Already have a `nest.zip` that you want to keep? Run `./pack.sh cornershop` to get `cornershop.zip`, and set `APPLICATION_CODE_FILE_NAME` to `cornershop` (in the EC2 project it is written in small letters, in `terraform.tfvars`). Give the SQL file its own folder in the bucket too, and change its address in the Terraform files.
+   | Project | Zip name, without `.zip` | Address of the SQL file |
+   |---|---|---|
+   | EC2 | `application_code_file_name` and `web_files_s3_uri` in `terraform.tfvars` | `sql_script_s3_uri` in `terraform.tfvars` |
+   | Kubernetes | `APPLICATION_CODE_FILE_NAME` in `docker/build-push-image.sh` | `sql_script_s3_uri` in `infra/main.tf` |
+   | ECS | `APPLICATION_CODE_FILE_NAME` in `docker/build-push-image.sh` | `sql_script_s3_uri` in `main.tf` |
+   | CI/CD | `APPLICATION_CODE_FILE_NAME` in `.github/workflows/nest-app.yml` | `sql_script_s3_uri` in `terraform-modules/nest-app/main.tf` |
+
+   The guides on my website have commands that do this for you.
 
 ## See if it works
 
